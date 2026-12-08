@@ -6,14 +6,23 @@
     <xacro:property name="izz" value="0.028" />
 
     <!-- Weight minus buoyancy in N; negative means the vehicle rises. -->
-    <xacro:property name="net_weight" value="-2" />
+    <xacro:property name="net_weight" value="1" />
     <!-- Center of buoyancy relative to the center of gravity, in metres. -->
-    <xacro:property name="cg_cb_offset" value="0.01 0 0.005" />
+    <xacro:property name="cg_cb_offset" value="0.005 0 0.002" />
+
+    <!-- Horizontal pool bottom in world z; spherical hull contact model. -->
+    <xacro:property name="floor_z" value="-1.5" />
+    <xacro:property name="floor_radius" value="0.1" />
+    <xacro:property name="floor_stiffness" value="200.0" />
+    <!-- Near critical damping for the 2.655 + 3.8 kg heave mass. -->
+    <xacro:property name="floor_damping" value="72.0" />
 
     <xacro:property name="thruster_r" value="0.06" />
 
     <xacro:property name="added_mass_linear" value="1.1 2.8 2.8" />
     <xacro:property name="added_mass_angular" value="0.0018 0.01 0.01"/>
+    <!-- <xacro:property name="added_mass_linear" value="2.1 3.8 3.8" />
+    <xacro:property name="added_mass_angular" value="0.0048 0.02 0.02"/> -->
     <xacro:property name="damping_linear" value="4.6 17.4 17.4"/>
     <xacro:property name="damping_angular" value="0.003 0.05 0.05"/>
 

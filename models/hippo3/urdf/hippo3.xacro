@@ -139,14 +139,22 @@
                 <link_name>base_link</link_name>
                 <origin>${cg_cb_offset}</origin>
                 <force_added>0</force_added>
+                <!-- The plugin supplies B = mass*9.81*compensation upward;
+                     Gazebo supplies W = mass*9.81 downward. Thus W-B = net_weight. -->
                 <compensation>${1 - net_weight / (base_mass * 9.81)}</compensation>
                 <height_scale_limit>0.1</height_scale_limit>
+                <floor_z>${floor_z}</floor_z>
+                <floor_radius>${floor_radius}</floor_radius>
+                <floor_stiffness>${floor_stiffness}</floor_stiffness>
+                <floor_damping>${floor_damping}</floor_damping>
             </buoyancy>
         </plugin>
 
         <plugin filename="hydrodynamics" name="hippo_gz_plugins::hydrodynamics">
             <hydrodynamics>
                 <link>base_link</link>
+                <!-- The spawn description generator moves these values to
+                     base_link/inertial/fluid_added_mass in SDF. -->
                 <added_mass_linear>${added_mass_linear}</added_mass_linear>
                 <added_mass_angular>${added_mass_angular}</added_mass_angular>
                 <damping_linear>${damping_linear}</damping_linear>

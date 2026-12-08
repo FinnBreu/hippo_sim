@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
 <sdf version="1.7">
     <world name="hippo_world">
+        <!-- ENU: gravity points down; keep this magnitude in sync with the
+             buoyancy plugin and hippo3 compensation calculation. -->
+        <gravity>0 0 -9.81</gravity>
 
         <physics name="1ms" type="ode">
             <max_step_size>0.004</max_step_size>

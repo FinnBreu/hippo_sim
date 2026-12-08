@@ -34,12 +34,18 @@ def generate_launch_description() -> LaunchDescription:
     fake_vision_launch_arg = DeclareLaunchArgument(
         name='fake_vision', default_value='true'
     )
+    spawn_arguments = [
+        DeclareLaunchArgument('spawn_x', default_value='1.3'),
+        DeclareLaunchArgument('spawn_y', default_value='1.0'),
+        DeclareLaunchArgument('spawn_z', default_value='-0.5'),
+        DeclareLaunchArgument('spawn_yaw', default_value='1.5708'),
+    ]
 
     robot_description = LaunchConfiguration(
         'robot_description',
         default=Command(
             [
-                'ros2 run hippo_sim create_robot_description.py ',
+                'ros2 run hippo_sim create_robot_description.py --sdf ',
                 '--input ',
                 LaunchConfiguration('model_path'),
                 ' --mappings vehicle_name=',
@@ -71,13 +77,13 @@ def generate_launch_description() -> LaunchDescription:
                     '--remove_on_exit',
                     'true',
                     '--x',
-                    '1.3',
+                    LaunchConfiguration('spawn_x'),
                     '--y',
-                    '1.0',
+                    LaunchConfiguration('spawn_y'),
                     '--z',
-                    '-0.5',
+                    LaunchConfiguration('spawn_z'),
                     '--Y',
-                    '1.5708',
+                    LaunchConfiguration('spawn_yaw'),
                 ],
                 output='screen',
             ),
@@ -151,6 +157,7 @@ def generate_launch_description() -> LaunchDescription:
             vehicle_name_launch_arg,
             fake_estimator_launch_arg,
             fake_vision_launch_arg,
+            *spawn_arguments,
             tf_publisher_vehicle,
             vehicle_group,
         ]
